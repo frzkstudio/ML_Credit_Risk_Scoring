@@ -1,42 +1,21 @@
-# Credit Risk Scoring ID/X Partners
+# Credit risk scoring · LendingClub
 
-This repository contains my project on predicting loan default risk using machine learning. The project focuses on assessing credit risk and developing a predictive model.
+[View notebook](source%20code%20-%20Credit%20risk%20scoring.ipynb) · [Presentation (PDF)](presentation.pdf) · [Portfolio](https://github.com/frzkstudio/portofolio)
 
-## Overview
+Which historical loan statuses should count as a risk event, and how often does a classifier miss one? This project compares four classifiers and examines a tuned decision tree.
 
-In this project, I developed a machine learning model to predict the likelihood of loan default. The primary goal was to assist lending institutions in making informed decisions when evaluating loan applications. The project included the following steps:
+## Defining the outcome
 
-- Data Preprocessing
-- Feature Engineering
-- Model Development
-- Model Evaluation
+The notebook maps default, charge-off (including the credit-policy variant), and payments 31–120 days late to the positive class. Recall measures the share of those flagged cases the model detects. Precision measures how many predicted positives match the label.
 
-## Data Source
+## Analysis
 
-The dataset used for this project is the LendingClub dataset, which contains historical data on loan applications, approved loans, and loan statuses.
+- Derive the target from `loan_status` and remove that column from the predictors.
+- Compare logistic regression, Gaussian Naive Bayes, a decision tree and XGBoost.
+- Explore tree hyperparameters with randomized search. Compare confusion matrices, recall and ROC curves.
 
-## Technologies Used
+## Reproducing the analysis
 
-- Python
-- Jupyter Notebook
-- Scikit-Learn
-- Pandas
-- Matplotlib
-- Seaborn
+The notebook expects `loan_data_2007_2014.csv` alongside it. The original loan records are external. The saved notebook and slides contain the analysis for review.
 
-## Results
-
-The results of the machine learning classification, including model performance metrics and insights, are available in the [Results](/presentation.pdf) directory. These insights provide an overview of the model's recall and ROC-AUC curve.
-
-## Project Structure
-
-1. [Notebooks](https://github.com/frzkstudio/ML_Credit_Risk_Scoring/blob/main/source%20code%20-%20Credit%20risk%20scoring.ipynb): This folder contains Jupyter notebooks used for data analysis, data preprocessing, model training, and evaluation.
-
-2. [Presentation](presentation.pdf): This folder contains the PowerPoint presentation summarizing the project's goals, methodologies, and results.
-
-## About the Author
-
-I am a data scientist passionate about credit risk assessment and data-driven solutions. Connect with me on [LinkedIn](linkedin-url) for collaboration and inquiries.
-
-Feel free to reach out if you have any questions or suggestions related to this project. Thanks for visiting!
-
+For an independent evaluation, keep the test rows outside every preprocessing and tuning step. The original notebook includes a search on the full dataset as well as a search on the training split.
